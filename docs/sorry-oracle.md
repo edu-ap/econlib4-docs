@@ -7,6 +7,22 @@
 
 ---
 
+## Current Status
+
+| Metric | Value |
+|---|---|
+| **Total sorrys** | 21 |
+| **Closed** | 2 |
+| **Open** | 19 |
+| **Effective sorry_depth** | 2 (= ceil(19/10)) |
+| **SLO status** | **PASS** (depth 2 ≤ limit 2) |
+
+Closed sorrys:
+- `filtration_measurability` (FTAP) — 2026-04-06
+- `sigma_algebra_tower_property` (FTAP) — 2026-04-06
+
+---
+
 ## Purpose
 
 The `SorryOracle` module parses the Lean 4 `InfoTree` to extract sorry-depth

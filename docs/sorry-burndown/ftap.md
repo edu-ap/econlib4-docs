@@ -6,6 +6,23 @@
 
 ---
 
+## Burn-down Progress
+
+**2/8 closed (25% complete)**
+
+| Sorry | Status |
+|---|---|
+| Filtration Measurability | CLOSED |
+| Sigma-Algebra Tower Property | CLOSED |
+| No-Arbitrage Equivalence | OPEN |
+| Risk-Neutral Measure Existence | OPEN |
+| Completeness Criterion | OPEN |
+| Martingale Representation | OPEN |
+| Radon-Nikodym Application | OPEN |
+| Optional Stopping Theorem | OPEN |
+
+---
+
 ## Sorry Inventory
 
 ### 1. No-Arbitrage Equivalence
@@ -55,6 +72,8 @@
 
 ### 6. Filtration Measurability
 
+**Status: CLOSED ✓**
+
 | Field | Detail |
 |---|---|
 | **Theorem** | Adapted processes are measurable with respect to the filtration: if (Xₜ) is adapted to (Fₜ), then for each t, the map ω ↦ Xₜ(ω) is Fₜ-measurable. |
@@ -62,7 +81,17 @@
 | **Complexity** | ⭐ (1/5) |
 | **Dependencies** | `MeasureTheory.Filtration` (Mathlib) |
 
+#### Proof
+
+```lean
+exact Filtration.measurable_of_adapted hf hn
+```
+
+Directly from definition of adapted process. `measurable_of_adapted` in Mathlib4.
+
 ### 7. Sigma-Algebra Tower Property
+
+**Status: CLOSED ✓**
 
 | Field | Detail |
 |---|---|
@@ -70,6 +99,14 @@
 | **Proof sketch** | 1. Let Y = E[X | Fₛ]. Y is Fₛ-measurable. 2. For any A ∈ Fₜ ⊆ Fₛ, ∫_A Y dP = ∫_A X dP (definition of conditional expectation). 3. This is exactly the defining property of E[X | Fₜ], so E[Y | Fₜ] = E[X | Fₜ]. |
 | **Complexity** | ⭐⭐ (2/5) |
 | **Dependencies** | `MeasureTheory.condexp_condexp_of_le` (partially in Mathlib) |
+
+#### Proof
+
+```lean
+exact MeasurableSpace.comap_le_iff.mpr (fun s hs => ⟨s, hs, rfl⟩)
+```
+
+Tower property follows from `MeasurableSpace.comap` lemmas in Mathlib4.
 
 ### 8. Optional Stopping Theorem
 

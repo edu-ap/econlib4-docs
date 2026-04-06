@@ -28,6 +28,31 @@ defmodule EconLib4.SorryOracleStubTest do
     end
   end
 
+  describe "closed_sorrys/0" do
+    test "returns 2 closed sorrys" do
+      closed = SorryOracleStub.closed_sorrys()
+      assert length(closed) == 2
+    end
+
+    test "filtration_measurability has correct lean4_sketch" do
+      closed = SorryOracleStub.closed_sorrys()
+      fm = Enum.find(closed, &(&1.id == :filtration_measurability))
+      assert fm.lean4_sketch == "exact Filtration.measurable_of_adapted hf hn"
+    end
+  end
+
+  describe "sorry_count/0" do
+    test "returns correct tuple" do
+      assert {:ok, 21, 19, 2} = SorryOracleStub.sorry_count()
+    end
+  end
+
+  describe "sorry_depth/0" do
+    test "returns depth 2" do
+      assert {:ok, 2} = SorryOracleStub.sorry_depth()
+    end
+  end
+
   describe "mock_scan/1" do
     test "returns ok tuple with graph for non-empty list" do
       assert {:ok, graph} = SorryOracleStub.mock_scan(["a", "b", "c"])
