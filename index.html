@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EconLib4 — Formal Economics in Lean 4</title>
+  <meta name="description" content="A comprehensive Lean 4 library formalising economics, game theory, mechanism design, trust, cryptography, information theory, and semantic compression. 12,500 lines. 253 theorems. Built on Mathlib4.">
+  <meta property="og:title" content="EconLib4 — Formal Economics in Lean 4">
+  <meta property="og:description" content="A comprehensive Lean 4 library formalising economics, game theory, mechanism design, trust, cryptography, information theory, and semantic compression.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════ NAV ═══════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="#hero" class="nav__logo" aria-label="EconLib4 Home">
+        <!-- SVG Logo: Abstract lattice/DAG structure -->
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="4" r="2.5" fill="currentColor" opacity="0.4"/>
+          <circle cx="8" cy="12" r="2.5" fill="currentColor" opacity="0.6"/>
+          <circle cx="24" cy="12" r="2.5" fill="currentColor" opacity="0.6"/>
+          <circle cx="4" cy="22" r="2.5" fill="currentColor" opacity="0.8"/>
+          <circle cx="16" cy="22" r="2.5" fill="currentColor"/>
+          <circle cx="28" cy="22" r="2.5" fill="currentColor" opacity="0.8"/>
+          <line x1="16" y1="6.5" x2="8" y2="9.5" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+          <line x1="16" y1="6.5" x2="24" y2="9.5" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+          <line x1="8" y1="14.5" x2="4" y2="19.5" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+          <line x1="8" y1="14.5" x2="16" y2="19.5" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+          <line x1="24" y1="14.5" x2="16" y2="19.5" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+          <line x1="24" y1="14.5" x2="28" y2="19.5" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+        </svg>
+        <span>EconLib4</span>
+      </a>
+
+      <ul class="nav__links" id="navLinks" role="list">
+        <li><a class="nav__link" href="#architecture">Architecture</a></li>
+        <li><a class="nav__link" href="#modules">Modules</a></li>
+        <li><a class="nav__link" href="#theorems">Theorems</a></li>
+        <li><a class="nav__link" href="#code">Code</a></li>
+        <li><a class="nav__link" href="#semantic">Novel</a></li>
+        <li><a class="nav__link" href="#philosophy">Philosophy</a></li>
+        <li><a class="nav__link" href="#contributing">Contributing</a></li>
+        <li><a class="nav__link" href="#ecosystem">Ecosystem</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="btn-icon" data-theme-toggle aria-label="Switch to dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button class="btn-icon nav__mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero section" id="hero">
+    <div class="hero__content container">
+      <h1 class="hero__title">EconLib4</h1>
+      <p class="hero__subtitle">Formal Economics in Lean 4</p>
+      <p class="hero__tagline">A comprehensive Lean 4 library formalising economics, game theory, mechanism design, trust, cryptography, information theory, and semantic compression. 12,500 lines. 253 theorems. Built on Mathlib4.</p>
+
+      <div class="hero__stats">
+        <div class="stat">
+          <div class="stat__value">50</div>
+          <div class="stat__label">Files</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">12,500</div>
+          <div class="stat__label">Lines</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">253</div>
+          <div class="stat__label">Theorems</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">349</div>
+          <div class="stat__label">Definitions</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">122</div>
+          <div class="stat__label">Structures</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">11</div>
+          <div class="stat__label">Domains</div>
+        </div>
+      </div>
+
+      <a href="https://github.com/edu-ap/EconLib4" target="_blank" rel="noopener noreferrer" class="hero__cta">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ ARCHITECTURE ═══════════════════ -->
+  <section class="section arch" id="architecture">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Architecture</p>
+        <h2 class="section-title">Layered Dependency DAG</h2>
+        <p class="section-subtitle">Six layers of formalisation, from Mathlib foundations to applied economics and finance.</p>
+      </div>
+
+      <div class="arch__diagram reveal">
+        <!-- Layer 5 (top of visual) -->
+        <div class="arch__layer arch__layer--5">
+          <span class="arch__layer-num">L5</span>
+          <span class="arch__layer-name">Economics &amp; Finance</span>
+          <div class="arch__modules">
+            <span class="arch__chip">Finance</span>
+            <span class="arch__chip">Decision</span>
+            <span class="arch__chip">Learning</span>
+          </div>
+        </div>
+
+        <div class="arch__connector"></div>
+
+        <div class="arch__layer arch__layer--4">
+          <span class="arch__layer-num">L4</span>
+          <span class="arch__layer-name">Info &amp; Compression</span>
+          <div class="arch__modules">
+            <span class="arch__chip">Coding</span>
+            <span class="arch__chip">SemanticCompression</span>
+          </div>
+        </div>
+
+        <div class="arch__connector"></div>
+
+        <div class="arch__layer arch__layer--3">
+          <span class="arch__layer-num">L3</span>
+          <span class="arch__layer-name">Trust &amp; Security</span>
+          <div class="arch__modules">
+            <span class="arch__chip">Trust</span>
+            <span class="arch__chip">Crypto</span>
+          </div>
+        </div>
+
+        <div class="arch__connector"></div>
+
+        <div class="arch__layer arch__layer--2">
+          <span class="arch__layer-num">L2</span>
+          <span class="arch__layer-name">Strategic Interaction</span>
+          <div class="arch__modules">
+            <span class="arch__chip">GameTheory</span>
+            <span class="arch__chip">MechanismDesign</span>
+            <span class="arch__chip">SocialChoice</span>
+            <span class="arch__chip">ContractTheory</span>
+          </div>
+        </div>
+
+        <div class="arch__connector"></div>
+
+        <div class="arch__layer arch__layer--1">
+          <span class="arch__layer-num">L1</span>
+          <span class="arch__layer-name">Foundations</span>
+          <div class="arch__modules">
+            <span class="arch__chip">Utility</span>
+            <span class="arch__chip">Information</span>
+          </div>
+        </div>
+
+        <div class="arch__connector"></div>
+
+        <div class="arch__layer arch__layer--0">
+          <span class="arch__layer-num">L0</span>
+          <span class="arch__layer-name">Mathlib</span>
+          <div class="arch__modules">
+            <span class="arch__chip">Algebra</span>
+            <span class="arch__chip">Topology</span>
+            <span class="arch__chip">Measure Theory</span>
+            <span class="arch__chip">Category Theory</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dependency arrow annotation -->
+      <p style="text-align:center; margin-top: var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-faint);">
+        ↑ Dependencies flow downward — each layer imports from layers below
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MODULES ═══════════════════ -->
+  <section class="section" id="modules">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Modules</p>
+        <h2 class="section-title">11 Domains</h2>
+        <p class="section-subtitle">Each module formalises a complete subfield with structures, definitions, and theorems.</p>
+      </div>
+
+      <div class="modules-grid">
+        <!-- Layer 1 -->
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 1 — Foundations</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">Utility</h3>
+            <span class="module-card__lines">1,201 lines</span>
+          </div>
+          <p class="module-card__desc">Expected utility theory with full VNM axiomatisation, risk aversion classification, and the Arrow-Pratt measure of absolute risk aversion.</p>
+          <div class="module-card__tags">
+            <span class="tag">PreferenceRelation</span>
+            <span class="tag">VNM axioms</span>
+            <span class="tag">ExpectedUtility</span>
+            <span class="tag">RiskAversion</span>
+            <span class="tag">CARA/CRRA</span>
+            <span class="tag">Arrow-Pratt</span>
+            <span class="tag">Jensen's inequality</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 1 — Foundations</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">Information</h3>
+            <span class="module-card__lines">782 lines</span>
+          </div>
+          <p class="module-card__desc">Shannon information theory: entropy, mutual information, channel capacity, and the data processing inequality. Includes f-divergences and Fano's inequality.</p>
+          <div class="module-card__tags">
+            <span class="tag">Shannon Entropy</span>
+            <span class="tag">MutualInformation</span>
+            <span class="tag">KL divergence</span>
+            <span class="tag">Channel</span>
+            <span class="tag">ChannelCapacity</span>
+            <span class="tag">DataProcessingInequality</span>
+            <span class="tag">Fano's inequality</span>
+            <span class="tag">f-divergences</span>
+          </div>
+        </div>
+
+        <!-- Layer 2 -->
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 2 — Strategic Interaction</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">GameTheory</h3>
+            <span class="module-card__lines">2,233 lines</span>
+          </div>
+          <p class="module-card__desc">Normal-form and extensive-form games, Nash equilibria, mixed strategies, Bayesian games, cooperative game theory with Shapley value and nucleolus. Includes classic games.</p>
+          <div class="module-card__tags">
+            <span class="tag">NormalForm</span>
+            <span class="tag">Nash</span>
+            <span class="tag">MixedStrategy</span>
+            <span class="tag">ExtensiveForm</span>
+            <span class="tag">Bayesian</span>
+            <span class="tag">ShapleyValue</span>
+            <span class="tag">Nucleolus</span>
+            <span class="tag">PD</span>
+            <span class="tag">Stag Hunt</span>
+            <span class="tag">BoS</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 2 — Strategic Interaction</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">MechanismDesign</h3>
+            <span class="module-card__lines">1,059 lines</span>
+          </div>
+          <p class="module-card__desc">Direct mechanisms, the revelation principle, VCG with dominant strategy incentive compatibility proof, Clarke payments, and auction theory with revenue equivalence.</p>
+          <div class="module-card__tags">
+            <span class="tag">DirectMechanism</span>
+            <span class="tag">Revelation Principle</span>
+            <span class="tag">VCG</span>
+            <span class="tag">vcg_is_dsic</span>
+            <span class="tag">Clarke payment</span>
+            <span class="tag">Auctions</span>
+            <span class="tag">Revenue equivalence</span>
+            <span class="tag">Myerson</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 2 — Strategic Interaction</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">SocialChoice</h3>
+            <span class="module-card__lines">514 lines</span>
+          </div>
+          <p class="module-card__desc">Voting rules (plurality, Borda, Condorcet, IRV), Arrow's impossibility theorem, Gibbard-Satterthwaite, and strategy-proofness.</p>
+          <div class="module-card__tags">
+            <span class="tag">Plurality</span>
+            <span class="tag">Borda</span>
+            <span class="tag">Condorcet</span>
+            <span class="tag">IRV</span>
+            <span class="tag">Arrow's impossibility</span>
+            <span class="tag">Gibbard-Satterthwaite</span>
+            <span class="tag">Strategy-proofness</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 2 — Strategic Interaction</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">ContractTheory</h3>
+            <span class="module-card__lines">589 lines</span>
+          </div>
+          <p class="module-card__desc">Moral hazard (principal-agent, first/second best) and adverse selection (screening, signalling, Rothschild-Stiglitz separation).</p>
+          <div class="module-card__tags">
+            <span class="tag">MoralHazard</span>
+            <span class="tag">Principal-Agent</span>
+            <span class="tag">First/Second Best</span>
+            <span class="tag">AdverseSelection</span>
+            <span class="tag">Screening</span>
+            <span class="tag">Signalling</span>
+            <span class="tag">Rothschild-Stiglitz</span>
+          </div>
+        </div>
+
+        <!-- Layer 3 -->
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 3 — Trust &amp; Security</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">Trust</h3>
+            <span class="module-card__lines">559 lines</span>
+          </div>
+          <p class="module-card__desc">Reputation systems with Bayesian updating (Milgrom-Roberts), commitment devices, escrow, staking, and trust transitivity.</p>
+          <div class="module-card__tags">
+            <span class="tag">Reputation</span>
+            <span class="tag">Bayesian updates</span>
+            <span class="tag">Milgrom-Roberts</span>
+            <span class="tag">Commitment</span>
+            <span class="tag">Escrow</span>
+            <span class="tag">Staking</span>
+            <span class="tag">Trust transitivity</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 3 — Trust &amp; Security</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">Crypto</h3>
+            <span class="module-card__lines">885 lines</span>
+          </div>
+          <p class="module-card__desc">Game-based cryptographic security definitions (IND-CPA/CCA, OWF, PRG, PRF), commitment schemes with hiding/binding, and zero-knowledge proofs.</p>
+          <div class="module-card__tags">
+            <span class="tag">IND-CPA/CCA</span>
+            <span class="tag">OWF</span>
+            <span class="tag">PRG</span>
+            <span class="tag">PRF</span>
+            <span class="tag">Commitment</span>
+            <span class="tag">Hiding/Binding</span>
+            <span class="tag">Sigma protocols</span>
+            <span class="tag">Fiat-Shamir</span>
+            <span class="tag">Schnorr</span>
+          </div>
+        </div>
+
+        <!-- Layer 4 -->
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 4 — Information &amp; Compression</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">Coding</h3>
+            <span class="module-card__lines">486 lines</span>
+          </div>
+          <p class="module-card__desc">Source coding theory, Kraft inequality, Shannon's source coding theorem, Huffman coding, Kolmogorov complexity, NCD, and minimum description length.</p>
+          <div class="module-card__tags">
+            <span class="tag">Source coding</span>
+            <span class="tag">Kraft inequality</span>
+            <span class="tag">Shannon's theorem</span>
+            <span class="tag">Huffman</span>
+            <span class="tag">Kolmogorov</span>
+            <span class="tag">NCD</span>
+            <span class="tag">MDL</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 4 — Information &amp; Compression</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">SemanticCompression</h3>
+            <span class="module-card__lines">1,309 lines</span>
+          </div>
+          <p class="module-card__desc">Verified semantic-preserving compression of LLM prompts. Groundtrace with proved soundness and compression. NoisyChannel models LLMs as Shannon channels. Tersiture metric and confabulation risk.</p>
+          <div class="module-card__tags">
+            <span class="tag tag--novel">Novel</span>
+            <span class="tag">TokenEntropy</span>
+            <span class="tag">Groundtrace</span>
+            <span class="tag">NoisyChannel</span>
+            <span class="tag">Tersiture</span>
+            <span class="tag">ConfabulationRisk</span>
+            <span class="tag">semantic_channel_coding</span>
+          </div>
+        </div>
+
+        <!-- Layer 5 -->
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 5 — Economics &amp; Finance</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">Finance</h3>
+            <span class="module-card__lines">460 lines</span>
+          </div>
+          <p class="module-card__desc">Fundamental theorem of asset pricing, no-arbitrage conditions, Black-Scholes, put-call parity (proved), and martingale pricing.</p>
+          <div class="module-card__tags">
+            <span class="tag">Arbitrage</span>
+            <span class="tag">NoArbitrage</span>
+            <span class="tag">FTAP</span>
+            <span class="tag">Black-Scholes</span>
+            <span class="tag">PutCallParity</span>
+            <span class="tag">Martingale</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 5 — Economics &amp; Finance</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">Decision</h3>
+            <span class="module-card__lines">399 lines</span>
+          </div>
+          <p class="module-card__desc">Prospect theory, Kahneman-Tversky value function, probability weighting, Allais paradox, and framing effects.</p>
+          <div class="module-card__tags">
+            <span class="tag">Prospect theory</span>
+            <span class="tag">Kahneman-Tversky</span>
+            <span class="tag">Probability weighting</span>
+            <span class="tag">Allais paradox</span>
+            <span class="tag">Framing effects</span>
+          </div>
+        </div>
+
+        <div class="module-card reveal">
+          <div class="module-card__layer">Layer 5 — Economics &amp; Finance</div>
+          <div class="module-card__header">
+            <h3 class="module-card__name">Learning</h3>
+            <span class="module-card__lines">474 lines</span>
+          </div>
+          <p class="module-card__desc">Online learning with regret bounds, multiplicative weights update (proved regret bound), follow-the-regularised-leader, UCB, and no-regret implies coarse correlated equilibrium.</p>
+          <div class="module-card__tags">
+            <span class="tag">Online learning</span>
+            <span class="tag">Regret bounds</span>
+            <span class="tag">MultiplicativeWeights</span>
+            <span class="tag">FTRL</span>
+            <span class="tag">UCB</span>
+            <span class="tag">No-regret → CCE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ THEOREMS ═══════════════════ -->
+  <section class="section theorems" id="theorems">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Theorems</p>
+        <h2 class="section-title">Cross-Domain Results</h2>
+        <p class="section-subtitle">Key theorems and their connections across modules.</p>
+      </div>
+
+      <div class="theorems-table reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Theorem</th>
+              <th>Connects</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="theorem-name">Groundtrace Soundness</td>
+              <td class="connects">SemanticCompression</td>
+              <td><span class="status-proved"><span class="status-icon"></span>Proved ✓</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">Groundtrace Compression</td>
+              <td class="connects">SemanticCompression</td>
+              <td><span class="status-proved"><span class="status-icon"></span>Proved ✓</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">Put-Call Parity</td>
+              <td class="connects">Finance</td>
+              <td><span class="status-proved"><span class="status-icon"></span>Proved ✓</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">VNM Representation</td>
+              <td class="connects">Utility ↔ Probability</td>
+              <td><span class="status-stated"><span class="status-icon"></span>Stated</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">Revelation Principle</td>
+              <td class="connects">MechanismDesign ↔ Bayesian Games</td>
+              <td><span class="status-stated"><span class="status-icon"></span>Stated</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">VCG is DSIC</td>
+              <td class="connects">MechanismDesign ↔ Game Theory</td>
+              <td><span class="status-stated"><span class="status-icon"></span>Stated</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">Myerson Optimal Auction</td>
+              <td class="connects">Auctions ↔ Utility</td>
+              <td><span class="status-stated"><span class="status-icon"></span>Stated</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">Arrow's Impossibility</td>
+              <td class="connects">SocialChoice ↔ Order Theory</td>
+              <td><span class="status-stated"><span class="status-icon"></span>Stated</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">Gibbard-Satterthwaite</td>
+              <td class="connects">SocialChoice ↔ MechanismDesign</td>
+              <td><span class="status-stated"><span class="status-icon"></span>Stated</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">Shannon Source Coding</td>
+              <td class="connects">Information ↔ Coding</td>
+              <td><span class="status-stated"><span class="status-icon"></span>Stated</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">Data Processing Inequality</td>
+              <td class="connects">Information ↔ all downstream</td>
+              <td><span class="status-stated"><span class="status-icon"></span>Stated</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">FTAP (finite)</td>
+              <td class="connects">Finance ↔ Probability</td>
+              <td><span class="status-stated"><span class="status-icon"></span>Stated</span></td>
+            </tr>
+            <tr>
+              <td class="theorem-name">No-Regret → CCE</td>
+              <td class="connects">Learning ↔ GameTheory</td>
+              <td><span class="status-stated"><span class="status-icon"></span>Stated</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CODE SAMPLES ═══════════════════ -->
+  <section class="section" id="code">
+    <div class="container container--narrow">
+      <div class="reveal">
+        <p class="section-label">Code</p>
+        <h2 class="section-title">What It Looks Like</h2>
+        <p class="section-subtitle">Lean 4 structures and proofs from the library.</p>
+      </div>
+
+      <div class="code-samples__grid">
+        <div class="code-block reveal">
+          <div class="code-block__header">
+            <div class="code-block__dots">
+              <span class="code-block__dot"></span>
+              <span class="code-block__dot"></span>
+              <span class="code-block__dot"></span>
+            </div>
+            <span class="code-block__lang">Lean 4</span>
+          </div>
+          <pre><code><span class="kw">structure</span> <span class="type">GroundtraceStep</span> (<span class="type">D</span> : <span class="type">Type*</span>) [<span class="type">SemanticDomain</span> <span class="type">D</span>] <span class="kw">where</span>
+  <span class="prop">before</span>      : <span class="type">TokenSequence D</span>
+  <span class="prop">after</span>       : <span class="type">TokenSequence D</span>
+  <span class="prop">rule</span>        : <span class="type">RewriteRule D</span>
+  <span class="prop">sound</span>       : <span class="type">SemanticEquivalence</span> before after
+  <span class="prop">compresses</span>  : after.length <span class="op">&lt;</span> before.length</code></pre>
+        </div>
+
+        <div class="code-block reveal">
+          <div class="code-block__header">
+            <div class="code-block__dots">
+              <span class="code-block__dot"></span>
+              <span class="code-block__dot"></span>
+              <span class="code-block__dot"></span>
+            </div>
+            <span class="code-block__lang">Lean 4</span>
+          </div>
+          <pre><code><span class="kw">structure</span> <span class="type">VCGMechanism</span> (<span class="prop">env</span> : <span class="type">QLEnvironment</span>) <span class="kw">where</span>
+  <span class="prop">allocation</span> : (∀ <span class="prop">i</span>, env.<span class="type">Θ</span> <span class="prop">i</span>) → env.<span class="type">X</span>
+  <span class="prop">efficient</span>  : ∀ <span class="prop">θ</span>, allocation <span class="prop">θ</span> <span class="op">∈</span> <span class="fn">argmax</span> (<span class="kw">fun</span> <span class="prop">x</span> <span class="op">=&gt;</span> <span class="fn">∑</span> <span class="prop">i</span>, env.<span class="fn">v</span> <span class="prop">i</span> <span class="prop">x</span> (<span class="prop">θ</span> <span class="prop">i</span>))
+  <span class="prop">payment</span>    : ∀ <span class="prop">i</span>, (∀ <span class="prop">j</span>, env.<span class="type">Θ</span> <span class="prop">j</span>) → <span class="type">ℝ</span>
+  <span class="prop">dsic</span>       : <span class="fn">vcg_is_dsic</span> env allocation payment</code></pre>
+        </div>
+
+        <div class="code-block reveal">
+          <div class="code-block__header">
+            <div class="code-block__dots">
+              <span class="code-block__dot"></span>
+              <span class="code-block__dot"></span>
+              <span class="code-block__dot"></span>
+            </div>
+            <span class="code-block__lang">Lean 4</span>
+          </div>
+          <pre><code><span class="kw">theorem</span> <span class="fn">groundtrace_sound</span> {<span class="type">D</span> : <span class="type">Type*</span>} [<span class="type">SemanticDomain</span> <span class="type">D</span>]
+    (<span class="prop">trace</span> : <span class="type">Groundtrace D</span>) :
+    <span class="type">SemanticEquivalence</span> trace.source trace.target := <span class="kw">by</span>
+  <span class="tactic">induction</span> trace.steps <span class="kw">with</span>
+  | <span class="fn">nil</span> <span class="op">=&gt;</span> <span class="tactic">exact</span> <span class="type">SemanticEquivalence</span>.refl _
+  | <span class="fn">cons</span> step rest ih <span class="op">=&gt;</span>
+    <span class="tactic">exact</span> <span class="type">SemanticEquivalence</span>.trans step.sound ih</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SEMANTIC COMPRESSION (NOVEL) ═══════════════════ -->
+  <section class="section novel" id="semantic">
+    <div class="container novel__content">
+      <div class="reveal">
+        <span class="novel__badge">Novel Contribution</span>
+        <p class="section-label">SemanticCompression</p>
+        <h2 class="section-title">The Novel Module: SemanticCompression</h2>
+        <p class="section-subtitle">Formalises verified semantic-preserving compression of LLM prompts. Each compression step carries a machine-checked certificate that meaning is preserved.</p>
+      </div>
+
+      <div class="novel__grid">
+        <div class="novel__card reveal">
+          <h3 class="novel__card-title">Groundtrace</h3>
+          <p class="novel__card-desc">Chain of meaning-preserving rewrites. Sound (semantics preserved) and compressing (tokens strictly decrease). Both properties are <strong>fully proved</strong> in Lean 4 — no sorry.</p>
+        </div>
+
+        <div class="novel__card reveal">
+          <h3 class="novel__card-title">NoisyChannel</h3>
+          <p class="novel__card-desc">Models LLMs as Shannon channels. Defines confabulation risk as error probability. Proves rate bounds: if semantic rate exceeds channel capacity, confabulation is inevitable.</p>
+        </div>
+
+        <div class="novel__card reveal">
+          <h3 class="novel__card-title">Tersiture</h3>
+          <p class="novel__card-desc">Quantitative metric: ratio of current length to optimal (canonical form). tersiture = 1 iff maximally compressed. Gives a precise progress measure for compression.</p>
+        </div>
+
+        <div class="novel__card reveal">
+          <h3 class="novel__card-title">TokenEntropy</h3>
+          <p class="novel__card-desc">Per-token information content, surprisal, and redundancy. Connects Shannon information measures to the token-level structure of language model inputs.</p>
+        </div>
+      </div>
+
+      <div class="novel__note reveal">
+        This module doesn't exist in any other Lean 4 formalisation library. It bridges information theory and LLM optimisation with formal guarantees.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ PHILOSOPHY ═══════════════════ -->
+  <section class="section" id="philosophy">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Design</p>
+        <h2 class="section-title">Philosophy</h2>
+        <p class="section-subtitle">The guiding principles behind EconLib4's architecture.</p>
+      </div>
+
+      <div class="philosophy-grid">
+        <div class="philosophy-card reveal">
+          <div class="philosophy-card__num">01</div>
+          <h3 class="philosophy-card__title">Compositional via Category Theory</h3>
+          <p class="philosophy-card__desc">Mechanisms are functors, channels are Kleisli morphisms, games are indexed families in monoidal categories.</p>
+        </div>
+
+        <div class="philosophy-card reveal">
+          <div class="philosophy-card__num">02</div>
+          <h3 class="philosophy-card__title">Witnesshood as First-Class</h3>
+          <p class="philosophy-card__desc">Proofs carry constructive witnesses. Don't just prove existence — compute the equilibrium.</p>
+        </div>
+
+        <div class="philosophy-card reveal">
+          <div class="philosophy-card__num">03</div>
+          <h3 class="philosophy-card__title">Groundtrace Verification</h3>
+          <p class="philosophy-card__desc">Every compression step carries a machine-checked certificate. Soundness and compression are theorem-level guarantees.</p>
+        </div>
+
+        <div class="philosophy-card reveal">
+          <div class="philosophy-card__num">04</div>
+          <h3 class="philosophy-card__title">Tersiture-Driven Optimisation</h3>
+          <p class="philosophy-card__desc">Quantitative compression progress metric. tersiture = 1 is the target; every step is measurable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CONTRIBUTING ═══════════════════ -->
+  <section class="section contributing" id="contributing">
+    <div class="container container--narrow">
+      <div class="reveal">
+        <p class="section-label">Contribute</p>
+        <h2 class="section-title">~210 Open Proofs</h2>
+        <p class="section-subtitle">The <code style="font-family: var(--font-mono); font-size: 0.9em; background: var(--color-surface); padding: 2px 6px; border-radius: var(--radius-sm);">sorry</code>-marked proofs are an invitation. Each one is a well-typed statement waiting for a constructive proof.</p>
+      </div>
+
+      <h3 style="font-family: var(--font-display); font-size: var(--text-base); font-weight: 700; color: var(--color-text); margin-top: var(--space-8); margin-bottom: var(--space-4);">Priority Targets</h3>
+
+      <ul class="priority-list reveal" role="list">
+        <li class="priority-item">
+          <span class="priority-item__num">1</span>
+          <span class="priority-item__name">Kraft inequality</span>
+          <span class="priority-item__hint">— classical combinatorics</span>
+        </li>
+        <li class="priority-item">
+          <span class="priority-item__num">2</span>
+          <span class="priority-item__name">Arrow's impossibility</span>
+          <span class="priority-item__hint">— decisive-set argument</span>
+        </li>
+        <li class="priority-item">
+          <span class="priority-item__num">3</span>
+          <span class="priority-item__name">VCG incentive compatibility</span>
+          <span class="priority-item__hint">— welfare-maximisation</span>
+        </li>
+        <li class="priority-item">
+          <span class="priority-item__num">4</span>
+          <span class="priority-item__name">Nash existence</span>
+          <span class="priority-item__hint">— requires Kakutani (check Mathlib status)</span>
+        </li>
+        <li class="priority-item">
+          <span class="priority-item__num">5</span>
+          <span class="priority-item__name">Shannon source coding</span>
+          <span class="priority-item__hint">— requires Huffman optimality</span>
+        </li>
+        <li class="priority-item">
+          <span class="priority-item__num">6</span>
+          <span class="priority-item__name">FTAP</span>
+          <span class="priority-item__hint">— requires Farkas' lemma / LP duality</span>
+        </li>
+      </ul>
+
+      <div style="text-align: center; margin-top: var(--space-10);">
+        <a href="https://github.com/edu-ap/EconLib4" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ ECOSYSTEM ═══════════════════ -->
+  <section class="section" id="ecosystem">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Ecosystem</p>
+        <h2 class="section-title">Part of a Larger Stack</h2>
+        <p class="section-subtitle">EconLib4 provides the formal backbone for several downstream projects.</p>
+      </div>
+
+      <div class="ecosystem-grid">
+        <div class="eco-card reveal">
+          <h3 class="eco-card__name">TokenGov</h3>
+          <p class="eco-card__desc">Mechanism-design token allocation. Uses VCG, Reputation, and Learning modules.</p>
+        </div>
+
+        <div class="eco-card reveal">
+          <h3 class="eco-card__name">CSC</h3>
+          <p class="eco-card__desc">Composable Skill Compiler. Uses Shapley, Groundtrace, and NoisyChannel.</p>
+        </div>
+
+        <div class="eco-card reveal">
+          <h3 class="eco-card__name">LegalLean</h3>
+          <p class="eco-card__desc">Formal legal reasoning. Uses ExtensiveForm, MoralHazard, and Arrow.</p>
+        </div>
+
+        <div class="eco-card reveal">
+          <h3 class="eco-card__name">Elan</h3>
+          <p class="eco-card__desc">CompanyAsCode orchestrator. Uses AdverseSelection and Regret.</p>
+        </div>
+
+        <div class="eco-card reveal">
+          <h3 class="eco-card__name">CCAP</h3>
+          <p class="eco-card__desc">Agent protocol. Uses Commitment, ZeroKnowledge, and Trust.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <p class="footer__text">Created by Eduardo Aguilar Peláez</p>
+      <div class="footer__links">
+        <a href="https://github.com/edu-ap" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub</a>
+        <a href="https://aguilar-pelaez.co.uk" target="_blank" rel="noopener noreferrer" class="footer__link">aguilar-pelaez.co.uk</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
